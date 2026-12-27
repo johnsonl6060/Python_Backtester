@@ -179,3 +179,27 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Project-specific exclusions
+
+# Historical market data
+data/
+
+# Generated backtesting exports
+exports/
+
+# Spyder configuration
+.spyproject/
+.spyderproject/
+.spyderworkspace/
+
+# Python cache
+__pycache__/
+
+# Local credentials
+.env
+.env.*
+
+# Power BI files
+*.pbix
+*.pbit
