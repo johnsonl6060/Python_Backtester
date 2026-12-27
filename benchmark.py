@@ -1,5 +1,6 @@
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 
 from data_loader import get_stock_data
@@ -12,6 +13,12 @@ def buy_and_hold(
     transaction_fee=0.001,
     slippage=0.0005
 ):
+
+    """Simulate a passive long-only benchmark using the same execution engine.
+
+    Args: data (OHLC DataFrame), initial_cash, transaction_fee, slippage.
+    Returns: benchmark portfolio and executed trades as DataFrames.
+    """
 
     data = data.copy()
 
@@ -132,6 +139,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "benchmark_01.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     comparison = pd.DataFrame({

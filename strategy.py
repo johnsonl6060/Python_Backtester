@@ -1,5 +1,5 @@
-import pandas as pd
-import numpy as np
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 
 from data_loader import get_stock_data
@@ -8,6 +8,12 @@ from data_loader import get_stock_data
 def moving_average_strategy(data, short=20, long=50):
 
     # Validate moving average windows
+    """Generate long-only SMA crossover signals and next-day positions.
+
+    Args: data (DataFrame with Close), short and long (window lengths).
+    Returns: copied DataFrame with moving averages, signals, positions and trades.
+    """
+
     if not 0 < short < long:
         raise ValueError("Invalid moving average windows.")
 
@@ -99,6 +105,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
 
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "strategy_01.png", dpi=160, bbox_inches="tight")
     plt.show()
 
     # Visualize trading signals
@@ -147,4 +156,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
 
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "strategy_02.png", dpi=160, bbox_inches="tight")
     plt.show()

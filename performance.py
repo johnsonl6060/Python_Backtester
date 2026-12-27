@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,6 +16,13 @@ def calculate_performance(
     risk_free_rate=0.0,
     trading_days=252
 ):
+
+    """Calculate portfolio return, risk and trading statistics.
+
+    Args: portfolio and trades (DataFrames), initial_cash, annual
+        risk_free_rate and trading_days (annualization factor).
+    Returns: metrics dictionary and portfolio with daily risk measures.
+    """
 
     portfolio = portfolio.copy()
 
@@ -270,6 +279,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "performance_01.png", dpi=160, bbox_inches="tight")
     plt.show()
     plt.figure(figsize=(14, 7))
 
@@ -293,9 +305,11 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "performance_02.png", dpi=160, bbox_inches="tight")
     plt.show()
     
-    from pathlib import Path
 
     output_dir = Path(__file__).resolve().parent / "exports"
 

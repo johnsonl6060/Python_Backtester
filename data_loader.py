@@ -1,4 +1,3 @@
-import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import yfinance as yf
@@ -7,6 +6,13 @@ from pathlib import Path
 def get_stock_data(ticker, start_date, end_date):
 
     # Download historical market data
+    """Download adjusted historical OHLC data from Yahoo Finance.
+
+    Args: ticker (str), start_date (str), end_date (str, exclusive).
+    Returns: chronologically sorted DataFrame with daily returns.
+    Raises: ValueError for empty, duplicate, missing or nonpositive prices.
+    """
+
     data = yf.download(
         ticker,
         start=start_date,
@@ -86,6 +92,9 @@ if __name__ == "__main__":
     plt.ylabel("Adjusted Price ($)")
     plt.grid(alpha=0.3)
 
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "data_loader_01.png", dpi=160, bbox_inches="tight")
     plt.show()
 
     # Daily returns
@@ -98,6 +107,9 @@ if __name__ == "__main__":
     plt.ylabel("Daily Return")
     plt.grid(alpha=0.3)
 
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "data_loader_02.png", dpi=160, bbox_inches="tight")
     plt.show()
 
     # Distribution of daily returns
@@ -113,6 +125,9 @@ if __name__ == "__main__":
     plt.xlabel("Daily Return")
     plt.ylabel("Probability Density")
 
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "data_loader_03.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     # Create a folder for historical market data

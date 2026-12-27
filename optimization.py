@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -10,13 +12,6 @@ from backtester import run_backtest
 from benchmark import buy_and_hold
 from performance import calculate_performance
 
-short_windows = [5, 10, 15, 20, 30]
-long_windows = [50, 100, 150, 200]
-
-combinations = list(product(short_windows, long_windows))
-
-print(combinations)
-
 def optimize_strategy(
     data,
     short_windows,
@@ -28,6 +23,13 @@ def optimize_strategy(
     slippage=0.0005,
     risk_free_rate=0.0
 ):
+
+    """Evaluate a grid of SMA windows over a specified training interval.
+
+    Args: historical data, short_windows, long_windows, evaluation_start,
+        evaluation_end, initial_cash, transaction_fee, slippage, risk_free_rate.
+    Returns: metrics DataFrame ranked by descending Sharpe ratio.
+    """
 
     results = []
 
@@ -96,6 +98,13 @@ def validate_strategies(
     slippage=0.0005,
     risk_free_rate=0.0
 ):
+
+    """Evaluate shortlisted SMA configurations over a separate interval.
+
+    Args: historical data, candidates (parameter DataFrame), evaluation_start,
+        evaluation_end, initial_cash, transaction_fee, slippage, risk_free_rate.
+    Returns: validation metrics ranked by descending Sharpe ratio.
+    """
 
     results = []
 
@@ -287,6 +296,9 @@ if __name__ == "__main__":
     plt.xlabel("Long Moving Average Window")
     plt.ylabel("Short Moving Average Window")
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "optimization_01.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     # Evaluate top five training strategies
@@ -382,6 +394,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "optimization_02.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     final_strategy = validation_results.iloc[0]
@@ -596,6 +611,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "optimization_03.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     plt.figure(figsize=(14, 7))
@@ -633,6 +651,9 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    figure_dir = Path(__file__).resolve().parent / "figures"
+    figure_dir.mkdir(exist_ok=True)
+    plt.savefig(figure_dir / "optimization_04.png", dpi=160, bbox_inches="tight")
     plt.show()
     
     test_comparison = pd.DataFrame({
@@ -688,7 +709,6 @@ if __name__ == "__main__":
 
     print("\nOut-of-sample testing completed.")
     
-    from pathlib import Path
 
     # Create an output directory
     output_dir = Path(__file__).resolve().parent / "exports"
